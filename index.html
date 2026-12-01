@@ -60,14 +60,34 @@ footer{padding:25px 0;border-top:1px solid rgba(255,255,255,.08);color:#817d76;f
 .reveal.is-visible{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){.hero,.hero:after,.hero-content>* ,.hero .kicker:before{animation:none!important;opacity:1!important}.reveal{opacity:1;transform:none;transition:none}.project,.service,.visual .screen{transition:none!important}}
 
+
+/* Elevated cinematic work gallery */
+.gallery-guide{display:flex;justify-content:space-between;align-items:center;margin:-22px 2px 12px;color:#a8a49d;font-size:9px;letter-spacing:.2em}
+.gallery-guide b{color:var(--accent);font-size:15px;margin-left:8px;font-weight:400}
+.gallery-count{font-variant-numeric:tabular-nums;color:var(--accent-soft)}
+.gallery-count i{font-style:normal;color:#777;margin:0 5px}
+.gallery-progress{height:2px;background:rgba(255,255,255,.09);margin:0 2px 18px;overflow:hidden}
+.gallery-progress span{display:block;width:33.333%;height:100%;background:var(--accent);box-shadow:0 0 12px rgba(167,199,217,.6);transition:width .2s ease}
+.projects{cursor:grab;user-select:none}
+.projects.is-dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.project:first-child{flex-basis:68%;border-color:rgba(167,199,217,.28);background:linear-gradient(145deg,#171a21,#101015)}
+.project:first-child .visual{height:365px}
+.project:first-child .visual:before{content:"FEATURED PROJECT";position:absolute;z-index:2;top:18px;right:18px;padding:7px 10px;border:1px solid rgba(220,234,242,.45);background:rgba(9,12,18,.55);color:var(--accent-soft);font-size:8px;letter-spacing:.18em}
+.project:not(:first-child){flex-basis:43%}
+.project .visual{transition:filter .5s ease}
+.project:hover .visual{filter:brightness(1.12)}
+@media(max-width:760px){.gallery-guide{margin-top:-8px}.project:first-child,.project:not(:first-child){flex-basis:88%}.project:first-child .visual{height:280px}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="#home">NOBLE <span>IMPRESSIONS</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#services">Expertise</a><a href="#contact">Contact</a></nav></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-content"><div class="kicker">An independent design practice</div><h1>Every pixel.<br>Every detail.<br><em>A lasting impression.</em></h1><p class="hero-copy">I’m Noble, a UI/UX designer shaping thoughtful digital experiences through clarity, curiosity and considered design.</p><div class="actions"><a class="btn" href="#work">Explore selected work <span>↗</span></a><a class="btn ghost" href="#about">Discover my approach</a></div><div class="scroll-cue">Scroll to explore ↓</div><div class="hero-note">Digital experiences · Designed with intention</div></div></section>
-<section class="section" id="work"><div class="wrap"><div class="section-head"><div><div class="eyebrow">01 / The portfolio</div><h2>Selected work.<br><span class="serif">Distinct perspectives.</span></h2></div><p>A selection of digital design concepts exploring usability, structure and visual storytelling. Each project begins with a question and grows into an experience.</p></div>
-<div class="projects">
+<section class="section" id="work"><div class="wrap"><div class="section-head"><div><div class="eyebrow">01 / The portfolio</div><h2>A collection of ideas.<br><span class="serif">Crafted into experiences.</span></h2></div><p>A selection of digital design concepts exploring usability, structure and visual storytelling. Each project begins with a question and grows into an experience.</p></div>
+<div class="gallery-guide"><span>DRAG TO EXPLORE <b>↔</b></span><span class="gallery-count">01 <i>/</i> 03</span></div>
+<div class="gallery-progress" aria-hidden="true"><span></span></div>
+<div class="projects" aria-label="Selected design projects">
 <article class="project"><div class="visual"><div class="screen"><div class="screen-top"><i class="dot"></i><i class="micro"></i></div><div class="screen-title">Built for<br>what’s next.</div><div class="bars"><i class="bar"></i><i class="bar short"></i></div><div class="tiles"><i></i><i></i><i></i></div></div><span class="visual-index">CASE STUDY 001</span></div><div class="project-info"><div class="project-type">Web design · Corporate</div><h3>Industrial & Construction Website</h3><p>A corporate web experience concept designed to communicate services, capabilities and credibility with clarity.</p><div class="project-bottom"><span>Responsive web concept</span><span>01 — 03</span></div></div></article>
 <article class="project"><div class="visual"><div class="screen"><div class="screen-top"><i class="dot"></i><i class="micro"></i></div><div class="screen-title">A better way<br>to discover.</div><div class="bars"><i class="bar"></i><i class="bar short"></i></div><div class="tiles"><i></i><i></i><i></i></div></div><span class="visual-index">CASE STUDY 002</span></div><div class="project-info"><div class="project-type">Mobile app · UI/UX</div><h3>QR Restaurant Menu</h3><p>A mobile menu concept with food discovery, categories, search and ordering flows for a smoother dining experience.</p><div class="project-bottom"><span>Mobile product concept</span><span>02 — 03</span></div></div></article>
 <article class="project"><div class="visual"><div class="screen"><div class="screen-top"><i class="dot"></i><i class="micro"></i></div><div class="screen-title">Your journey.<br>Your way.</div><div class="bars"><i class="bar"></i><i class="bar short"></i></div><div class="tiles"><i></i><i></i><i></i></div></div><span class="visual-index">CASE STUDY 003</span></div><div class="project-info"><div class="project-type">Mobile app · UI/UX</div><h3>Travel Planning App</h3><p>A trip-planning concept covering destination selection, travel dates, itinerary building and trip management.</p><div class="project-bottom"><span>Travel app concept</span><span>03 — 03</span></div></div></article>
@@ -97,6 +117,43 @@ footer{padding:25px 0;border-top:1px solid rgba(255,255,255,.08);color:#817d76;f
   }, { threshold: 0.14, rootMargin: '0px 0px -35px 0px' });
   revealTargets.forEach((el) => observer.observe(el));
 })();
+
+  const gallery = document.querySelector('.projects');
+  const progress = document.querySelector('.gallery-progress span');
+  const count = document.querySelector('.gallery-count');
+  if (gallery && progress && count) {
+    const updateGalleryProgress = () => {
+      const max = gallery.scrollWidth - gallery.clientWidth;
+      const ratio = max > 0 ? gallery.scrollLeft / max : 0;
+      progress.style.width = (33.333 + ratio * 66.667) + '%';
+      const cards = [...gallery.querySelectorAll('.project')];
+      const center = gallery.scrollLeft + gallery.clientWidth * .35;
+      let active = 0;
+      cards.forEach((card, index) => {
+        if (card.offsetLeft <= center) active = index;
+      });
+      count.innerHTML = String(active + 1).padStart(2,'0') + ' <i>/</i> ' + String(cards.length).padStart(2,'0');
+    };
+    gallery.addEventListener('scroll', updateGalleryProgress, {passive:true});
+    window.addEventListener('resize', updateGalleryProgress);
+    updateGalleryProgress();
+    let dragging = false, startX = 0, startScroll = 0;
+    gallery.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      dragging = true; startX = event.clientX; startScroll = gallery.scrollLeft;
+      gallery.classList.add('is-dragging');
+    });
+    window.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+      gallery.scrollLeft = startScroll - (event.clientX - startX);
+    });
+    window.addEventListener('pointerup', () => {
+      dragging = false; gallery.classList.remove('is-dragging');
+    });
+    window.addEventListener('pointercancel', () => {
+      dragging = false; gallery.classList.remove('is-dragging');
+    });
+  }
 </script>
 <!-- GitHub Pages refresh: cinematic motion build -->
 </body>
