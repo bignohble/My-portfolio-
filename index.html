@@ -92,6 +92,17 @@ body{background:radial-gradient(ellipse at 8% 28%,rgba(83,125,155,.075),transpar
 .btn.ghost{background:linear-gradient(115deg,rgba(167,199,217,.10),rgba(255,255,255,.025));color:var(--white);border-color:rgba(167,199,217,.32);box-shadow:none}
 .btn.ghost:hover{background:linear-gradient(115deg,rgba(167,199,217,.22),rgba(255,255,255,.06));border-color:var(--accent);color:var(--accent-soft);box-shadow:0 8px 24px rgba(105,157,188,.12)}
 
+
+/* Cinematic work-section entrance transitions */
+.project.work-reveal{opacity:0;transform:translate3d(58px,0,0) scale(.97);transition:opacity .85s ease,transform .9s cubic-bezier(.2,.75,.25,1),border-color .4s,box-shadow .4s;transition-delay:var(--card-delay,0ms)}
+.project:first-child.work-reveal{transform:translate3d(68px,12px,0) scale(.91)}
+.project.work-reveal.is-visible,.project:first-child.work-reveal.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.project.work-reveal.is-visible:hover{transform:translateY(-9px) scale(1.012)}
+.project.work-reveal .visual .screen{transform:translateY(12px) scale(1.035);opacity:.78;transition:transform .9s cubic-bezier(.2,.75,.25,1),opacity .8s ease,box-shadow .7s}
+.project.work-reveal.is-visible .visual .screen{transform:translateY(0) scale(1);opacity:1}
+.project.work-reveal.is-visible:hover .visual .screen{transform:perspective(700px) rotateY(0) rotateX(0) translateY(-5px) scale(1.035)}
+@media(prefers-reduced-motion:reduce){.project.work-reveal,.project:first-child.work-reveal,.project.work-reveal .visual .screen{opacity:1!important;transform:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -112,35 +123,57 @@ body{background:radial-gradient(ellipse at 8% 28%,rgba(83,125,155,.075),transpar
 </main>
 <footer><div class="wrap foot"><span>© 2026 NOBLE IMPRESSIONS</span><span>Thoughtfully designed by Noble.</span></div></footer>
 
+
 <script>
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const revealTargets = document.querySelectorAll('.section-head,.project,.about-copy,.manifesto,.service,.contact .wrap > *');
+  const revealTargets = document.querySelectorAll('.section-head,.about-copy,.manifesto,.service,.contact .wrap > *');
   revealTargets.forEach((el) => el.classList.add('reveal'));
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    revealTargets.forEach((el) => el.classList.add('is-visible'));
-    return;
-  }
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        obs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.14, rootMargin: '0px 0px -35px 0px' });
-  revealTargets.forEach((el) => observer.observe(el));
-})();
 
   const gallery = document.querySelector('.projects');
+  const cards = gallery ? [...gallery.querySelectorAll('.project')] : [];
   const progress = document.querySelector('.gallery-progress span');
   const count = document.querySelector('.gallery-count');
+
+  if (gallery && cards.length) {
+    cards.forEach((card, index) => {
+      card.classList.add('work-reveal');
+      card.style.setProperty('--card-delay', (index * 150) + 'ms');
+    });
+  }
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealTargets.forEach((el) => el.classList.add('is-visible'));
+    cards.forEach((card) => card.classList.add('is-visible'));
+  } else {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -35px 0px' });
+    revealTargets.forEach((el) => observer.observe(el));
+
+    if (gallery && cards.length) {
+      const cardObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { root: gallery, threshold: 0.18 });
+      cards.forEach((card) => cardObserver.observe(card));
+    }
+  }
+
   if (gallery && progress && count) {
     const updateGalleryProgress = () => {
       const max = gallery.scrollWidth - gallery.clientWidth;
       const ratio = max > 0 ? gallery.scrollLeft / max : 0;
       progress.style.width = (33.333 + ratio * 66.667) + '%';
-      const cards = [...gallery.querySelectorAll('.project')];
       const center = gallery.scrollLeft + gallery.clientWidth * .35;
       let active = 0;
       cards.forEach((card, index) => {
@@ -151,23 +184,27 @@ body{background:radial-gradient(ellipse at 8% 28%,rgba(83,125,155,.075),transpar
     gallery.addEventListener('scroll', updateGalleryProgress, {passive:true});
     window.addEventListener('resize', updateGalleryProgress);
     updateGalleryProgress();
+
     let dragging = false, startX = 0, startScroll = 0;
     gallery.addEventListener('pointerdown', (event) => {
       if (event.pointerType !== 'mouse' || event.button !== 0) return;
-      dragging = true; startX = event.clientX; startScroll = gallery.scrollLeft;
+      dragging = true;
+      startX = event.clientX;
+      startScroll = gallery.scrollLeft;
       gallery.classList.add('is-dragging');
     });
     window.addEventListener('pointermove', (event) => {
       if (!dragging) return;
       gallery.scrollLeft = startScroll - (event.clientX - startX);
     });
-    window.addEventListener('pointerup', () => {
-      dragging = false; gallery.classList.remove('is-dragging');
-    });
-    window.addEventListener('pointercancel', () => {
-      dragging = false; gallery.classList.remove('is-dragging');
-    });
+    const stopDragging = () => {
+      dragging = false;
+      gallery.classList.remove('is-dragging');
+    };
+    window.addEventListener('pointerup', stopDragging);
+    window.addEventListener('pointercancel', stopDragging);
   }
+})();
 </script>
 <!-- GitHub Pages refresh: cinematic motion build -->
 </body>
