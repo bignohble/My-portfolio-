@@ -78,6 +78,20 @@ footer{padding:25px 0;border-top:1px solid rgba(255,255,255,.08);color:#817d76;f
 .project:hover .visual{filter:brightness(1.12)}
 @media(max-width:760px){.gallery-guide{margin-top:-8px}.project:first-child,.project:not(:first-child){flex-basis:88%}.project:first-child .visual{height:280px}}
 
+
+/* Soft gradient polish and rounded controls */
+body{background:radial-gradient(ellipse at 8% 28%,rgba(83,125,155,.075),transparent 34%),radial-gradient(ellipse at 92% 72%,rgba(112,139,164,.055),transparent 30%),var(--black)}
+.hero{background:radial-gradient(ellipse at 78% 38%,rgba(119,177,208,.23),transparent 34%),radial-gradient(ellipse at 12% 82%,rgba(88,102,139,.17),transparent 35%),linear-gradient(118deg,#08090d 0%,#141922 54%,#0b0d13 100%)}
+.project{background:linear-gradient(145deg,rgba(167,199,217,.09),rgba(23,23,29,.96) 42%,#101015);border-color:rgba(167,199,217,.16);border-radius:18px}
+.project:first-child{background:linear-gradient(145deg,rgba(167,199,217,.17),rgba(25,31,40,.98) 48%,#101015)}
+.service{background:linear-gradient(145deg,rgba(167,199,217,.10),rgba(19,19,24,.96) 68%);border-color:rgba(167,199,217,.13);border-radius:16px}
+.manifesto{background:linear-gradient(120deg,rgba(167,199,217,.13),rgba(23,23,29,.9) 55%,rgba(75,91,116,.16));border:1px solid rgba(167,199,217,.14);border-radius:20px}
+.contact{background:radial-gradient(ellipse at 50% 0%,rgba(115,164,194,.16),transparent 58%),linear-gradient(180deg,#11141b 0%,#09090c 100%)}
+.btn{border-radius:12px;background:linear-gradient(115deg,#DCEAF2 0%,#A7C7D9 52%,#82AFC8 100%);border:1px solid rgba(220,234,242,.72);box-shadow:0 8px 24px rgba(105,157,188,.16);transition:transform .28s ease,box-shadow .28s ease,background .28s ease}
+.btn:hover{background:linear-gradient(115deg,#edf6fb 0%,#c2dce9 52%,#9fc6dc 100%);box-shadow:0 12px 30px rgba(105,157,188,.25);transform:translateY(-3px)}
+.btn.ghost{background:linear-gradient(115deg,rgba(167,199,217,.10),rgba(255,255,255,.025));color:var(--white);border-color:rgba(167,199,217,.32);box-shadow:none}
+.btn.ghost:hover{background:linear-gradient(115deg,rgba(167,199,217,.22),rgba(255,255,255,.06));border-color:var(--accent);color:var(--accent-soft);box-shadow:0 8px 24px rgba(105,157,188,.12)}
+
 </style>
 </head>
 <body>
