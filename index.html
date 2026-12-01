@@ -126,12 +126,44 @@ body{background:radial-gradient(ellipse at 8% 28%,rgba(83,125,155,.075),transpar
 @media(hover:none),(pointer:coarse){.custom-cursor{display:none}}
 @media(prefers-reduced-motion:reduce){.intro-loader{display:none!important}.hero-title span{opacity:1!important;animation:none!important}.custom-cursor{display:none!important}}
 
-</style>
+
+/* Focused UI/UX practice: case study details, process and skills */
+.services{grid-template-columns:repeat(3,1fr)}
+.case-studies{margin-top:32px;display:grid;gap:10px}
+.case-studies-title{font-size:11px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;margin-bottom:4px}
+.case-study{border:1px solid rgba(167,199,217,.16);border-radius:14px;background:linear-gradient(120deg,rgba(167,199,217,.075),rgba(18,18,23,.9));overflow:hidden}
+.case-study summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:19px 22px}
+.case-study summary::-webkit-details-marker{display:none}
+.case-study summary b{font-size:14px;font-weight:500}
+.case-study summary span{font-size:10px;color:var(--accent);letter-spacing:.12em}
+.case-study summary:after{content:"+";font-size:20px;color:var(--accent);transition:transform .25s}
+.case-study[open] summary:after{transform:rotate(45deg)}
+.case-study-body{padding:0 22px 22px;display:grid;grid-template-columns:1fr 1fr;gap:22px;color:var(--muted);font-size:12px}
+.case-study-body h4{font-size:10px;color:var(--accent-soft);letter-spacing:.15em;text-transform:uppercase;margin-bottom:7px}
+.case-study-body p{margin-bottom:12px}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:steps}
+.process-step{min-height:190px;padding:22px;border:1px solid rgba(167,199,217,.15);border-radius:15px;background:linear-gradient(145deg,rgba(167,199,217,.1),rgba(17,17,22,.92));display:flex;flex-direction:column;justify-content:space-between;transition:transform .35s,border-color .35s}
+.process-step:hover{transform:translateY(-6px);border-color:rgba(167,199,217,.5)}
+.process-step>span{font:italic 28px Georgia,serif;color:var(--accent)}
+.process-step h3{font-size:18px;font-weight:500;margin-bottom:8px}
+.process-step p{font-size:11px;color:var(--muted)}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.skill-chip{min-height:88px;padding:18px;display:flex;align-items:center;gap:14px;border:1px solid rgba(167,199,217,.15);border-radius:13px;background:linear-gradient(115deg,rgba(167,199,217,.09),rgba(20,20,26,.95));transition:transform .3s,border-color .3s}
+.skill-chip:hover{transform:translateY(-4px);border-color:rgba(167,199,217,.48)}
+.skill-chip span{font-size:9px;color:var(--accent);letter-spacing:.12em}
+.skill-chip b{font-size:12px;font-weight:500;flex:1}
+.skill-chip i{font-style:normal;font:italic 17px Georgia,serif;color:rgba(220,234,242,.5)}
+.back-to-top{position:fixed;right:24px;bottom:24px;z-index:30;width:46px;height:46px;border-radius:50%;border:1px solid rgba(220,234,242,.55);background:linear-gradient(145deg,#DCEAF2,#82AFC8);color:#111820;font-size:21px;cursor:pointer;box-shadow:0 8px 25px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,transform .3s,visibility .3s}
+.back-to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+@media(max-width:760px){.services{grid-template-columns:1fr 1fr}.process-grid{grid-template-columns:1fr 1fr}.skills-grid{grid-template-columns:1fr 1fr}.case-study-body{grid-template-columns:1fr;gap:8px}.back-to-top{right:15px;bottom:15px}}
+@media(max-width:440px){.process-grid,.skills-grid{grid-template-columns:1fr}.case-study summary{padding:16px}.case-study summary b{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.process-step,.skill-chip,.back-to-top{transition:none!important}}
+\n</style>
 </head>
 <body>
 <div class="intro-loader" aria-label="Noble Impressions loading"><div class="loader-brand">NOBLE <span>IMPRESSIONS</span></div><div class="loader-line"><i></i></div><div class="loader-caption">DESIGNED WITH INTENTION</div></div>
 <div class="custom-cursor" aria-hidden="true"><span></span></div>
-<header><div class="wrap nav"><a class="logo" href="#home">NOBLE <span>IMPRESSIONS</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#services">Expertise</a><a href="#contact">Contact</a></nav></div></header>
+<header><div class="wrap nav"><a class="logo" href="#home">NOBLE <span>IMPRESSIONS</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#services">Expertise</a><a href="#process">Process</a><a href="#contact">Contact</a></nav></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-content"><div class="kicker">An independent design practice</div><h1 class="hero-title"><span>Every pixel.</span><span>Every detail.</span><span><em>A lasting impression.</em></span></h1><p class="hero-copy">I’m Noble, a UI/UX designer shaping thoughtful digital experiences through clarity, curiosity and considered design.</p><div class="actions"><a class="btn" href="#work">Explore selected work <span>↗</span></a><a class="btn ghost" href="#about">Discover my approach</a></div><div class="scroll-cue">Scroll to explore ↓</div><div class="hero-note">Digital experiences · Designed with intention</div></div></section>
 <section class="section" id="work"><div class="wrap"><div class="section-head"><div><div class="eyebrow">01 / The portfolio</div><h2>A collection of ideas.<br><span class="serif">Crafted into experiences.</span></h2></div><p>A selection of digital design concepts exploring usability, structure and visual storytelling. Each project begins with a question and grows into an experience.</p></div>
@@ -142,11 +174,32 @@ body{background:radial-gradient(ellipse at 8% 28%,rgba(83,125,155,.075),transpar
 <article class="project"><div class="visual"><div class="screen"><div class="screen-top"><i class="dot"></i><i class="micro"></i></div><div class="screen-title">A better way<br>to discover.</div><div class="bars"><i class="bar"></i><i class="bar short"></i></div><div class="tiles"><i></i><i></i><i></i></div></div><span class="visual-index">CASE STUDY 002</span></div><div class="project-info"><div class="project-type">Mobile app · UI/UX</div><h3>QR Restaurant Menu</h3><p>A mobile menu concept with food discovery, categories, search and ordering flows for a smoother dining experience.</p><div class="project-bottom"><span>Mobile product concept</span><span>02 — 03</span></div></div></article>
 <article class="project"><div class="visual"><div class="screen"><div class="screen-top"><i class="dot"></i><i class="micro"></i></div><div class="screen-title">Your journey.<br>Your way.</div><div class="bars"><i class="bar"></i><i class="bar short"></i></div><div class="tiles"><i></i><i></i><i></i></div></div><span class="visual-index">CASE STUDY 003</span></div><div class="project-info"><div class="project-type">Mobile app · UI/UX</div><h3>Travel Planning App</h3><p>A trip-planning concept covering destination selection, travel dates, itinerary building and trip management.</p><div class="project-bottom"><span>Travel app concept</span><span>03 — 03</span></div></div></article>
 </div></div></section>
-<section class="section" id="about"><div class="wrap about-grid"><div class="about-copy"><div class="eyebrow">02 / Behind the work</div><h2>Design is not decoration.<br><span class="serif">It’s intention.</span></h2><p>I’m Noble, the designer behind Noble Impressions. I’m interested in the moments where thoughtful problem-solving meets beautiful visual communication.</p><p>My process is grounded in understanding people, organizing information and shaping interfaces that feel intuitive. I believe the best digital experiences make complex things feel simple.</p></div><div class="manifesto"><blockquote>“Make it clear. Make it useful. Make it memorable.”</blockquote><span>The Noble Impressions philosophy</span></div></div></section>
-<section class="section" id="services"><div class="wrap"><div class="section-head"><div><div class="eyebrow">03 / Areas of focus</div><h2>From first thought<br><span class="serif">to final flow.</span></h2></div><p>My current design practice spans the foundations of shaping digital products and interfaces.</p></div><div class="services"><article class="service"><b>01 — INTERFACE</b><h3>UI Design</h3><p>Clear, consistent and engaging interfaces.</p></article><article class="service"><b>02 — EXPERIENCE</b><h3>UX Design</h3><p>User journeys shaped around real needs.</p></article><article class="service"><b>03 — STRUCTURE</b><h3>Wireframing</h3><p>Information architecture and screen layouts.</p></article><article class="service"><b>04 — INTERACTION</b><h3>Prototyping</h3><p>Interactive concepts that bring ideas to life.</p></article></div></div></section>
-<section class="contact" id="contact"><div class="wrap"><div class="eyebrow">04 / The next chapter</div><h2>Have a good idea?<br><span class="serif">Let’s make it matter.</span></h2><p>Have a project, opportunity or idea to explore? I’d love to hear about it.</p><a class="btn" href="mailto:your-email@example.com">Start a conversation ↗</a></div></section>
+
+<section class="section" id="process"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">04 / How I work</div><h2>From understanding<br><span class="serif">to interface.</span></h2></div><p>A considered design process that puts the user's needs first and gives every screen a clear purpose.</p></div>
+  <div class="process-grid">
+    <article class="process-step"><span>01</span><div><h3>Discover</h3><p>Understand the brief, audience, goals and the problem the experience needs to solve.</p></div></article>
+    <article class="process-step"><span>02</span><div><h3>Structure</h3><p>Organise content, map key user journeys and define the information hierarchy.</p></div></article>
+    <article class="process-step"><span>03</span><div><h3>Wireframe</h3><p>Explore page structure and screen layouts before committing to visual details.</p></div></article>
+    <article class="process-step"><span>04</span><div><h3>Design</h3><p>Develop the visual language and refine the interface for clarity and consistency.</p></div></article>
+  </div>
+</div></section>
+<section class="section" id="skills"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">05 / Design toolkit</div><h2>Skills & <span class="serif">capabilities.</span></h2></div><p>The core disciplines I bring to planning and designing digital experiences.</p></div>
+  <div class="skills-grid">
+    <div class="skill-chip"><span>01</span><b>Interface Design</b><i>UI</i></div>
+    <div class="skill-chip"><span>02</span><b>User Experience</b><i>UX</i></div>
+    <div class="skill-chip"><span>03</span><b>Wireframing</b><i>WF</i></div>
+    <div class="skill-chip"><span>04</span><b>Information Architecture</b><i>IA</i></div>
+    <div class="skill-chip"><span>05</span><b>Responsive Layouts</b><i>RWD</i></div>
+    <div class="skill-chip"><span>06</span><b>Figma</b><i>FIG</i></div>
+  </div>
+</div></section>
+\n<section class="section" id="about"><div class="wrap about-grid"><div class="about-copy"><div class="eyebrow">02 / Behind the work</div><h2>Design is not decoration.<br><span class="serif">It’s intention.</span></h2><p>I’m Noble, the designer behind Noble Impressions. I’m interested in the moments where thoughtful problem-solving meets beautiful visual communication.</p><p>My process is grounded in understanding people, organizing information and shaping interfaces that feel intuitive. I believe the best digital experiences make complex things feel simple.</p></div><div class="manifesto"><blockquote>“Make it clear. Make it useful. Make it memorable.”</blockquote><span>The Noble Impressions philosophy</span></div></div></section>
+<section class="section" id="services"><div class="wrap"><div class="section-head"><div><div class="eyebrow">03 / Areas of focus</div><h2>From first thought<br><span class="serif">to thoughtful interface.</span></h2></div><p>Focused on the foundations of useful, intuitive digital products: experience, structure and interface.</p></div><div class="services"><article class="service"><b>01 — INTERFACE</b><h3>UI Design</h3><p>Clear, consistent and engaging digital interfaces.</p></article><article class="service"><b>02 — EXPERIENCE</b><h3>UX Design</h3><p>User-centred journeys, navigation and usability.</p></article><article class="service"><b>03 — STRUCTURE</b><h3>Wireframing</h3><p>Screen layouts, content hierarchy and user flows.</p></article></div></div></section>
+<section class="contact" id="contact"><div class="wrap"><div class="eyebrow">06 / The next chapter</div><h2>Have a good idea?<br><span class="serif">Let’s make it matter.</span></h2><p>Have a project, opportunity or idea to explore? I’d love to hear about it.</p><a class="btn" href="mailto:your-email@example.com">Start a conversation ↗</a></div></section>
 </main>
-<footer><div class="wrap foot"><span>© 2026 NOBLE IMPRESSIONS</span><span>Thoughtfully designed by Noble.</span></div></footer>
+<button class="back-to-top" type="button" aria-label="Back to top">↑</button>\n<footer><div class="wrap foot"><span>© 2026 NOBLE IMPRESSIONS</span><span>Thoughtfully designed by Noble.</span></div></footer>
 
 
 <script>
@@ -177,6 +230,16 @@ body{background:radial-gradient(ellipse at 8% 28%,rgba(83,125,155,.075),transpar
     });
     document.addEventListener('pointerleave', () => { cursor.style.opacity = '0'; });
     document.addEventListener('pointerenter', () => { cursor.style.opacity = '1'; });
+  }
+
+
+  // Back-to-top control appears after the visitor moves down the page.
+  const topButton = document.querySelector('.back-to-top');
+  if (topButton) {
+    const syncTopButton = () => topButton.classList.toggle('is-visible', window.scrollY > 500);
+    window.addEventListener('scroll', syncTopButton, {passive:true});
+    syncTopButton();
+    topButton.addEventListener('click', () => window.scrollTo({top:0,behavior:reduceMotion ? 'auto' : 'smooth'}));
   }
 
   const revealTargets = document.querySelectorAll('.section-head,.about-copy,.manifesto,.service,.contact .wrap > *');
