@@ -103,12 +103,37 @@ body{background:radial-gradient(ellipse at 8% 28%,rgba(83,125,155,.075),transpar
 .project.work-reveal.is-visible:hover .visual .screen{transform:perspective(700px) rotateY(0) rotateX(0) translateY(-5px) scale(1.035)}
 @media(prefers-reduced-motion:reduce){.project.work-reveal,.project:first-child.work-reveal,.project.work-reveal .visual .screen{opacity:1!important;transform:none!important;transition:none!important}}
 
+
+/* Brand-led intro, headline choreography and desktop cursor */
+.intro-loader{position:fixed;inset:0;z-index:1000;display:grid;place-content:center;justify-items:center;gap:18px;background:#09090c;transition:opacity .65s ease,visibility .65s ease}
+.intro-loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-brand{font-size:13px;font-weight:800;letter-spacing:.2em;color:#f4f0e8}
+.loader-brand span{color:var(--accent)}
+.loader-line{width:180px;height:2px;background:rgba(255,255,255,.12);overflow:hidden}
+.loader-line i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#82AFC8,#DCEAF2);transform:scaleX(0);transform-origin:left;animation:loaderSweep 1.05s cubic-bezier(.65,0,.35,1) forwards}
+.loader-caption{font-size:8px;letter-spacing:.24em;color:#8f9ba3}
+@keyframes loaderSweep{to{transform:scaleX(1)}}
+.hero-title span{display:block;opacity:0;animation:titleLineIn .85s cubic-bezier(.2,.75,.25,1) forwards}
+.hero-title span:nth-child(1){animation-delay:.25s}
+.hero-title span:nth-child(2){animation-delay:.42s}
+.hero-title span:nth-child(3){animation-delay:.59s}
+@keyframes titleLineIn{from{opacity:0;transform:translate3d(0,32px,0);filter:blur(7px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+.custom-cursor{position:fixed;z-index:999;left:0;top:0;width:14px;height:14px;border:1px solid rgba(220,234,242,.9);border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%);transition:width .22s ease,height .22s ease,background .22s ease,border-color .22s ease,opacity .2s ease}
+.custom-cursor span{position:absolute;inset:0;display:grid;place-items:center;color:#10151a;font-size:7px;font-weight:800;letter-spacing:.04em}
+.custom-cursor.is-active{width:58px;height:58px;background:rgba(167,199,217,.92);border-color:rgba(220,234,242,.95)}
+.custom-cursor.is-active span:after{content:"VIEW"}
+@media(hover:hover) and (pointer:fine){body.has-custom-cursor,body.has-custom-cursor a,body.has-custom-cursor button{cursor:none}.custom-cursor{display:block}}
+@media(hover:none),(pointer:coarse){.custom-cursor{display:none}}
+@media(prefers-reduced-motion:reduce){.intro-loader{display:none!important}.hero-title span{opacity:1!important;animation:none!important}.custom-cursor{display:none!important}}
+
 </style>
 </head>
 <body>
+<div class="intro-loader" aria-label="Noble Impressions loading"><div class="loader-brand">NOBLE <span>IMPRESSIONS</span></div><div class="loader-line"><i></i></div><div class="loader-caption">DESIGNED WITH INTENTION</div></div>
+<div class="custom-cursor" aria-hidden="true"><span></span></div>
 <header><div class="wrap nav"><a class="logo" href="#home">NOBLE <span>IMPRESSIONS</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#services">Expertise</a><a href="#contact">Contact</a></nav></div></header>
 <main>
-<section class="hero" id="home"><div class="wrap hero-content"><div class="kicker">An independent design practice</div><h1>Every pixel.<br>Every detail.<br><em>A lasting impression.</em></h1><p class="hero-copy">I’m Noble, a UI/UX designer shaping thoughtful digital experiences through clarity, curiosity and considered design.</p><div class="actions"><a class="btn" href="#work">Explore selected work <span>↗</span></a><a class="btn ghost" href="#about">Discover my approach</a></div><div class="scroll-cue">Scroll to explore ↓</div><div class="hero-note">Digital experiences · Designed with intention</div></div></section>
+<section class="hero" id="home"><div class="wrap hero-content"><div class="kicker">An independent design practice</div><h1 class="hero-title"><span>Every pixel.</span><span>Every detail.</span><span><em>A lasting impression.</em></span></h1><p class="hero-copy">I’m Noble, a UI/UX designer shaping thoughtful digital experiences through clarity, curiosity and considered design.</p><div class="actions"><a class="btn" href="#work">Explore selected work <span>↗</span></a><a class="btn ghost" href="#about">Discover my approach</a></div><div class="scroll-cue">Scroll to explore ↓</div><div class="hero-note">Digital experiences · Designed with intention</div></div></section>
 <section class="section" id="work"><div class="wrap"><div class="section-head"><div><div class="eyebrow">01 / The portfolio</div><h2>A collection of ideas.<br><span class="serif">Crafted into experiences.</span></h2></div><p>A selection of digital design concepts exploring usability, structure and visual storytelling. Each project begins with a question and grows into an experience.</p></div>
 <div class="gallery-guide"><span>DRAG TO EXPLORE <b>↔</b></span><span class="gallery-count">01 <i>/</i> 03</span></div>
 <div class="gallery-progress" aria-hidden="true"><span></span></div>
@@ -127,6 +152,33 @@ body{background:radial-gradient(ellipse at 8% 28%,rgba(83,125,155,.075),transpar
 <script>
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Short brand reveal; never traps navigation if scripting is unavailable.
+  const loader = document.querySelector('.intro-loader');
+  if (loader) {
+    const dismissLoader = () => loader.classList.add('is-done');
+    if (reduceMotion) dismissLoader();
+    else loader.querySelector('.loader-line i')?.addEventListener('animationend', dismissLoader, {once:true});
+  }
+
+  // Lightweight custom cursor for mouse/trackpad users only.
+  const cursor = document.querySelector('.custom-cursor');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (cursor && finePointer && !reduceMotion) {
+    document.body.classList.add('has-custom-cursor');
+    window.addEventListener('pointermove', (event) => {
+      cursor.style.left = event.clientX + 'px';
+      cursor.style.top = event.clientY + 'px';
+      cursor.style.opacity = '1';
+    }, {passive:true});
+    document.querySelectorAll('.project').forEach((card) => {
+      card.addEventListener('pointerenter', () => cursor.classList.add('is-active'));
+      card.addEventListener('pointerleave', () => cursor.classList.remove('is-active'));
+    });
+    document.addEventListener('pointerleave', () => { cursor.style.opacity = '0'; });
+    document.addEventListener('pointerenter', () => { cursor.style.opacity = '1'; });
+  }
+
   const revealTargets = document.querySelectorAll('.section-head,.about-copy,.manifesto,.service,.contact .wrap > *');
   revealTargets.forEach((el) => el.classList.add('reveal'));
 
