@@ -158,14 +158,31 @@ body{background:radial-gradient(ellipse at 8% 28%,rgba(83,125,155,.075),transpar
 @media(max-width:760px){.services{grid-template-columns:1fr 1fr}.process-grid{grid-template-columns:1fr 1fr}.skills-grid{grid-template-columns:1fr 1fr}.case-study-body{grid-template-columns:1fr;gap:8px}.back-to-top{right:15px;bottom:15px}}
 @media(max-width:440px){.process-grid,.skills-grid{grid-template-columns:1fr}.case-study summary{padding:16px}.case-study summary b{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.process-step,.skill-chip,.back-to-top{transition:none!important}}
-\n</style>
+\n
+/* Availability, résumé and social links */
+.availability{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 13px;border:1px solid rgba(74,211,139,.25);border-radius:999px;background:rgba(53,208,127,.07);color:#c9e9d6;font-size:10px;letter-spacing:.08em}
+.availability-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#35d07f;box-shadow:0 0 0 0 rgba(53,208,127,.55);animation:availabilityPulse 2s ease-out infinite}
+@keyframes availabilityPulse{0%{box-shadow:0 0 0 0 rgba(53,208,127,.5)}70%{box-shadow:0 0 0 8px rgba(53,208,127,0)}100%{box-shadow:0 0 0 0 rgba(53,208,127,0)}}
+.resume-btn{background:linear-gradient(115deg,rgba(220,234,242,.12),rgba(167,199,217,.05));color:var(--accent-soft);border-color:rgba(167,199,217,.4);box-shadow:none}
+.resume-btn:hover{background:rgba(167,199,217,.18);color:#fff}
+.social-block{margin-top:38px}
+.social-label{font-size:9px;letter-spacing:.22em;color:var(--accent);margin-bottom:15px}
+.social-links{display:flex;justify-content:center;gap:12px}
+.social-links a{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(167,199,217,.3);border-radius:50%;background:linear-gradient(145deg,rgba(167,199,217,.12),rgba(255,255,255,.025));font-size:12px;font-weight:700;color:var(--accent-soft);transition:transform .25s,border-color .25s,background .25s}
+.social-links a:hover{transform:translateY(-4px);border-color:var(--accent);background:rgba(167,199,217,.2)}
+@media(max-width:760px){.availability{margin-top:18px}.actions .resume-btn{flex-basis:auto}.social-links a{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.availability-dot{animation:none}}
+
+</style>
 </head>
 <body>
 <div class="intro-loader" aria-label="Noble Impressions loading"><div class="loader-brand">NOBLE <span>IMPRESSIONS</span></div><div class="loader-line"><i></i></div><div class="loader-caption">DESIGNED WITH INTENTION</div></div>
 <div class="custom-cursor" aria-hidden="true"><span></span></div>
 <header><div class="wrap nav"><a class="logo" href="#home">NOBLE <span>IMPRESSIONS</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#services">Expertise</a><a href="#process">Process</a><a href="#contact">Contact</a></nav></div></header>
 <main>
-<section class="hero" id="home"><div class="wrap hero-content"><div class="kicker">An independent design practice</div><h1 class="hero-title"><span>Every pixel.</span><span>Every detail.</span><span><em>A lasting impression.</em></span></h1><p class="hero-copy">I’m Noble, a UI/UX designer shaping thoughtful digital experiences through clarity, curiosity and considered design.</p><div class="actions"><a class="btn" href="#work">Explore selected work <span>↗</span></a><a class="btn ghost" href="#about">Discover my approach</a></div><div class="scroll-cue">Scroll to explore ↓</div><div class="hero-note">Digital experiences · Designed with intention</div></div></section>
+<section class="hero" id="home"><div class="wrap hero-content"><div class="kicker">An independent design practice</div>
+<div class="availability"><span class="availability-dot"></span><span>Available for new projects</span></div><h1 class="hero-title"><span>Every pixel.</span><span>Every detail.</span><span><em>A lasting impression.</em></span></h1><p class="hero-copy">I’m Noble, a UI/UX designer shaping thoughtful digital experiences through clarity, curiosity and considered design.</p><div class="actions"><a class="btn" href="#work">Explore selected work <span>↗</span></a><a class="btn ghost" href="#about">Discover my approach</a>
+<a class="btn resume-btn" download="Noble-Impressions-Resume.pdf" href="data:application/pdf;base64,PDF_B64_PLACEHOLDER">Download résumé <span>↓</span></a></div><div class="scroll-cue">Scroll to explore ↓</div><div class="hero-note">Digital experiences · Designed with intention</div></div></section>
 <section class="section" id="work"><div class="wrap"><div class="section-head"><div><div class="eyebrow">01 / The portfolio</div><h2>A collection of ideas.<br><span class="serif">Crafted into experiences.</span></h2></div><p>A selection of digital design concepts exploring usability, structure and visual storytelling. Each project begins with a question and grows into an experience.</p></div>
 <div class="gallery-guide"><span>DRAG TO EXPLORE <b>↔</b></span><span class="gallery-count">01 <i>/</i> 03</span></div>
 <div class="gallery-progress" aria-hidden="true"><span></span></div>
@@ -203,7 +220,13 @@ body{background:radial-gradient(ellipse at 8% 28%,rgba(83,125,155,.075),transpar
 </div></section>
 \n<section class="section" id="about"><div class="wrap about-grid"><div class="about-copy"><div class="eyebrow">02 / Behind the work</div><h2>Design is not decoration.<br><span class="serif">It’s intention.</span></h2><p>I’m Noble, the designer behind Noble Impressions. I’m interested in the moments where thoughtful problem-solving meets beautiful visual communication.</p><p>My process is grounded in understanding people, organizing information and shaping interfaces that feel intuitive. I believe the best digital experiences make complex things feel simple.</p></div><div class="manifesto"><blockquote>“Make it clear. Make it useful. Make it memorable.”</blockquote><span>The Noble Impressions philosophy</span></div></div></section>
 <section class="section" id="services"><div class="wrap"><div class="section-head"><div><div class="eyebrow">03 / Areas of focus</div><h2>From first thought<br><span class="serif">to thoughtful interface.</span></h2></div><p>Focused on the foundations of useful, intuitive digital products: experience, structure and interface.</p></div><div class="services"><article class="service"><b>01 — INTERFACE</b><h3>UI Design</h3><p>Clear, consistent and engaging digital interfaces.</p></article><article class="service"><b>02 — EXPERIENCE</b><h3>UX Design</h3><p>User-centred journeys, navigation and usability.</p></article><article class="service"><b>03 — STRUCTURE</b><h3>Wireframing</h3><p>Screen layouts, content hierarchy and user flows.</p></article></div></div></section>
-<section class="contact" id="contact"><div class="wrap"><div class="eyebrow">06 / The next chapter</div><h2>Have a good idea?<br><span class="serif">Let’s make it matter.</span></h2><p>Have a project, opportunity or idea to explore? I’d love to hear about it.</p><a class="btn" href="mailto:your-email@example.com">Start a conversation ↗</a></div></section>
+<section class="contact" id="contact"><div class="wrap"><div class="eyebrow">06 / The next chapter</div><h2>Have a good idea?<br><span class="serif">Let’s make it matter.</span></h2><p>Have a project, opportunity or idea to explore? I’d love to hear about it.</p><a class="btn" href="mailto:your-email@example.com">Start a conversation ↗</a>
+<div class="social-block"><div class="social-label">CONNECT WITH ME</div><div class="social-links" aria-label="Social media links">
+<a href="https://www.linkedin.com/in/yourusername/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+<a href="https://www.behance.net/yourusername" target="_blank" rel="noopener noreferrer" aria-label="Behance">Be</a>
+<a href="https://www.instagram.com/yourusername/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a>
+<a href="https://dribbble.com/yourusername" target="_blank" rel="noopener noreferrer" aria-label="Dribbble">Dr</a>
+</div></div></div></section>
 </main>
 <button class="back-to-top" type="button" aria-label="Back to top">↑</button>\n<footer><div class="wrap foot"><span>© 2026 NOBLE IMPRESSIONS</span><span>Thoughtfully designed by Noble.</span></div></footer>
 
