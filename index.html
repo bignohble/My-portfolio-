@@ -343,6 +343,42 @@ body{background:radial-gradient(ellipse at 8% 28%,rgba(83,125,155,.075),transpar
   .actions .resume-btn { font-size:6.5px; padding-inline:5px; }
 }
 
+
+/* Improve availability indicator visibility on mobile */
+.availability {
+  position:relative;
+  z-index:3;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 14px;
+  min-height:36px;
+  border:1px solid rgba(91,235,157,.58);
+  background:rgba(18,67,47,.48);
+  color:#e4ffed;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.045em;
+  line-height:1.2;
+  box-shadow:0 0 18px rgba(53,208,127,.12),inset 0 0 12px rgba(53,208,127,.06);
+}
+.availability-dot {
+  width:9px;
+  height:9px;
+  flex:0 0 9px;
+  background:#58f29a;
+  box-shadow:0 0 0 3px rgba(88,242,154,.15),0 0 12px rgba(88,242,154,.75);
+}
+@media(max-width:600px) {
+  .availability {
+    margin-top:16px;
+    padding:9px 13px;
+    min-height:38px;
+    font-size:10px;
+    gap:10px;
+  }
+}
+
 </style>
 </head>
 <body>
