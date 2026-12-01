@@ -287,6 +287,29 @@ body{background:radial-gradient(ellipse at 8% 28%,rgba(83,125,155,.075),transpar
   .service { min-height:0; }
 }
 
+
+/* Compact résumé download control */
+.resume-btn {
+  padding:10px 15px;
+  min-height:38px;
+  gap:9px;
+  font-size:9px;
+  letter-spacing:.09em;
+}
+@media(max-width:600px) {
+  .actions .resume-btn {
+    width:auto;
+    min-width:0;
+    min-height:38px;
+    justify-self:start;
+    justify-content:center;
+    padding:9px 13px;
+    font-size:8px;
+    letter-spacing:.08em;
+    gap:8px;
+  }
+}
+
 </style>
 </head>
 <body>
