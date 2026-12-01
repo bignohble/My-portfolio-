@@ -379,6 +379,25 @@ body{background:radial-gradient(ellipse at 8% 28%,rgba(83,125,155,.075),transpar
   }
 }
 
+
+/* Equal-sized project cards: no oversized featured card */
+.project,.project:first-child,.project:not(:first-child) {
+  flex-basis:calc(50% - 12px);
+}
+.project:first-child .visual:before { content:none; }
+.project:first-child .visual,.project .visual { height:310px; }
+@media(max-width:760px) {
+  .project:first-child,.project:not(:first-child) { flex-basis:88%; }
+  .project:first-child .visual,.project .visual { height:260px; }
+}
+@media(max-width:600px) {
+  .project:first-child,.project:not(:first-child) { flex-basis:92%; }
+  .project:first-child .visual,.project .visual { height:245px; }
+}
+@media(max-width:360px) {
+  .project:first-child .visual,.project .visual { height:220px; }
+}
+
 </style>
 </head>
 <body>
