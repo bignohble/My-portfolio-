@@ -431,7 +431,35 @@ body{background:radial-gradient(ellipse at 8% 28%,rgba(83,125,155,.075),transpar
   }
 }
 
-</style>
+
+\n\n/* 360-degree cinematic project carousel */
+.projects {
+  perspective: 1500px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+.project {
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform .18s linear, opacity .22s linear, box-shadow .3s ease, border-color .3s ease;
+  will-change: transform;
+}
+.project.work-reveal.is-visible {
+  transform: translate3d(0,0,0) scale(1);
+}
+.project.work-reveal.is-visible:hover {
+  transform: translateY(-5px) scale(1.005);
+}
+@media(max-width:760px) {
+  .projects { perspective: 1050px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .project { transform:none!important; }
+}
+\n</style>
 </head>
 <body>
 <div class="intro-loader" aria-label="Noble Impressions loading"><div class="loader-brand">NOBLE <span>IMPRESSIONS</span></div><div class="loader-line"><i></i></div><div class="loader-caption">DESIGNED WITH INTENTION</div></div>
@@ -571,7 +599,37 @@ body{background:radial-gradient(ellipse at 8% 28%,rgba(83,125,155,.075),transpar
     }
   }
 
-  if (gallery && progress && count) {
+
+\n\n  // 360-degree scroll-linked perspective for the work gallery.
+  if (gallery && cards.length && !reduceMotion) {
+    let frame = 0;
+    const updateProjectDepth = () => {
+      frame = 0;
+      const viewportCenter = gallery.scrollLeft + gallery.clientWidth / 2;
+      const halfWidth = Math.max(gallery.clientWidth * .62, 1);
+      cards.forEach((card) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const distance = (cardCenter - viewportCenter) / halfWidth;
+        const progress = Math.max(-1, Math.min(1, distance));
+        const rotateY = progress * -22;
+        const rotateX = Math.abs(progress) * 2.5;
+        const translateZ = (1 - Math.abs(progress)) * 24 - 18;
+        const translateY = Math.abs(progress) * 12;
+        const scale = 1 - Math.abs(progress) * .055;
+        const opacity = 1 - Math.abs(progress) * .18;
+        card.style.transform = 'translate3d(0,' + translateY.toFixed(1) + 'px,' + translateZ.toFixed(1) + 'px) rotateY(' + rotateY.toFixed(1) + 'deg) rotateX(' + rotateX.toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ')';
+        card.style.opacity = opacity.toFixed(2);
+        card.style.zIndex = String(10 - Math.round(Math.abs(progress) * 5));
+      });
+    };
+    const requestProjectDepth = () => {
+      if (!frame) frame = requestAnimationFrame(updateProjectDepth);
+    };
+    gallery.addEventListener('scroll', requestProjectDepth, {passive:true});
+    window.addEventListener('resize', requestProjectDepth);
+    requestProjectDepth();
+  }
+\n  if (gallery && progress && count) {
     const updateGalleryProgress = () => {
       const max = gallery.scrollWidth - gallery.clientWidth;
       const ratio = max > 0 ? gallery.scrollLeft / max : 0;
